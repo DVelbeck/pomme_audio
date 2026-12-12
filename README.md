@@ -1,38 +1,38 @@
 # PommeAudio
 
-PommeAudio est une application de bureau **pour Mac** qui prépare et transfère les morceaux locaux de ta bibliothèque Musique vers un appareil Android, un iPod sous Rockbox, une clé USB ou une carte SD.
+PommeAudio is a **macOS desktop app** for preparing and transferring local tracks from your Music library to an Android device, an iPod running Rockbox, a USB drive, or an SD card.
 
-L’application lit les playlists de Musique et conserve une copie locale de la bibliothèque pour les prochains lancements. Tu peux choisir les playlists à transférer, trier les morceaux par nombre d’écoutes ou date de dernière lecture, fixer un minimum d’écoutes et exclure certains titres. PommeAudio tient compte de l’espace libre, réutilise les fichiers audio identiques et affiche la progression du transfert.
+The app reads your Music playlists and caches the library on your Mac for future launches. You can choose which playlists to transfer, sort tracks by play count or last played date, set a minimum play count, and exclude individual tracks. PommeAudio checks the available space, reuses identical audio files, and shows transfer progress.
 
-## Configuration requise
+## Requirements
 
-- **macOS 13 Ventura ou ultérieur** et une version de Xcode ou des outils en ligne de commande qui fournit un compilateur Swift compatible avec le projet.
-- Des fichiers audio locaux compatibles, par exemple des morceaux achetés sans DRM ou importés. Les téléchargements protégés de l’abonnement Apple Music restent réservés à l’application Musique.
-- Pour **Android USB**, Android Debug Bridge (`adb`) et un appareil sur lequel le débogage USB est activé et autorisé pour ce Mac. L’application reconnaît aussi le binaire ADB fourni par AndroidFileSync. [Documentation ADB](https://developer.android.com/tools/adb)
-- Pour **iPod Rockbox**, un iPod avec Rockbox déjà installé et dont le volume est monté sur le Mac. Pour une **clé USB ou carte SD**, un volume monté et inscriptible.
+- **macOS 13 Ventura or later** and a version of Xcode or the Xcode Command Line Tools with a Swift compiler compatible with the project.
+- Compatible local audio files, such as DRM-free purchases or imported tracks. Protected downloads from an Apple Music subscription play in the Music app.
+- For **Android USB**, Android Debug Bridge (`adb`) and an Android device with USB debugging enabled and authorized for this Mac. PommeAudio can also use the ADB executable bundled with AndroidFileSync. [ADB documentation](https://developer.android.com/tools/adb)
+- For **iPod Rockbox**, an iPod with Rockbox already installed and its volume mounted on the Mac. For a **USB drive or SD card**, a mounted, writable volume.
 
-## Compiler et lancer
+## Build and launch
 
-Depuis la racine du dépôt, dans le Terminal sur Mac.
+Run these commands in Terminal on your Mac from the repository root.
 
 ```sh
 ./build.sh
 open PommeAudio.app
 ```
 
-Le script crée `PommeAudio.app` à la racine du projet et la signe localement.
+The script creates `PommeAudio.app` in the repository root and signs it locally.
 
-## Transférer de la musique
+## Transfer music
 
-1. Clique sur **Lire depuis Musique** et accorde l’autorisation macOS si elle est demandée. Tu peux aussi ouvrir un export XML depuis le menu de la bibliothèque. Après la première lecture réussie, PommeAudio recharge automatiquement son cache au lancement.
-2. Sélectionne la destination. Pour **Android USB**, choisis le stockage détecté. Pour **Clé USB / SD** ou **iPod Rockbox**, choisis le volume si plusieurs sont disponibles.
-3. Coche les playlists, règle le tri et, si besoin, renseigne **Minimum d’écoutes**. La valeur `0` désactive ce filtre.
-4. Clique sur **Synchroniser**. Les listes sont écrites au format M3U pour Android et les supports amovibles, et au format M3U8 pour Rockbox. Le lecteur de destination doit savoir lire ce format.
+1. Click **Lire depuis Musique** (Read from Music) and grant permission if macOS prompts you. You can also open an XML export from the library menu. After the first successful import, PommeAudio loads the cached library automatically at launch.
+2. Select a destination. For **Android USB**, select a detected storage location. For **Clé USB / SD** (USB drive or SD card) or **iPod Rockbox**, choose the volume if more than one is available.
+3. Select the playlists, choose a sort order, and optionally set **Minimum d’écoutes** (Minimum play count). A value of `0` turns off the filter.
+4. Click **Synchroniser** (Sync). PommeAudio writes M3U playlists for Android and removable storage, and M3U8 playlists for Rockbox. The destination player needs to support the corresponding format.
 
-Le bouton **Exporter XML…** permet également de réimporter une sélection dans Musique.
+Use **Exporter XML…** (Export XML) to export a selection for reimport into Music.
 
-## Développement
+## Development
 
-L’interface est écrite en SwiftUI. Le code source de l’icône est fourni sous [licence MIT](icon/LICENSE).
+The interface is built with SwiftUI. The app icon source is available under the [MIT License](icon/LICENSE).
 
-Les messages de commit suivent le format Conventional Commits utilisé par Commitizen, par exemple `feat: add a transfer destination` ou `fix: reuse identical audio files`.
+Commit messages follow the Conventional Commits format used by Commitizen, for example `feat: add a transfer destination` or `fix: reuse identical audio files`.
