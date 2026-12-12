@@ -33,6 +33,8 @@ Use **Exporter XML…** (Export XML) to export a selection for reimport into Mus
 
 ## Development
 
+PommeAudio was built with the help of OpenAI Codex.
+
 The interface is built with SwiftUI. The app icon source is available under the [MIT License](icon/LICENSE).
 
 Commit messages follow the Conventional Commits format used by Commitizen, for example `feat: add a transfer destination` or `fix: reuse identical audio files`.
